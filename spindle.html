@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: #080808;
+        color: #fff;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      :root {
+        --bg: #080808;
+        --surface: #0f0f0f;
+        --card: #0f0f0f;
+        --border: #1e1e1e;
+        --border2: #141414;
+        --yellow: #ffd54f;
+        --orange: #ff8a65;
+        --text: #ffffff;
+        --dim: #555555;
+        --dim2: #333333;
+        --danger: #ff5555;
+      }
+
+      /* ── Scrollbar ── */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #222;
+        border-radius: 2px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* ── Keyframes ── */
+      @keyframes disc-spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes logo-spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes card-rise {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes toast-up {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      @keyframes toast-down {
+        from {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateX(-50%) translateY(12px);
+        }
+      }
+      @keyframes badge-pop {
+        0% {
+          transform: scale(0.5);
+        }
+        60% {
+          transform: scale(1.25);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* ── Header ── */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 36px;
+        background: rgba(8, 8, 8, 0.92);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border2);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo-disc {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: radial-gradient(
+          circle at 50%,
+          #000 0 6px,
+          #ffd54f 7px 9px,
+          #111 10px 17px,
+          #0a0a0a 18px
+        );
+        animation: logo-spin 7s linear infinite;
+        box-shadow: 0 0 0 1px #ffd54f33;
+      }
+      .logo-text {
+        font-family: "Syne", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: #fff;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+      }
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--dim);
+        transition: color 0.15s;
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      .cart-btn {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: #141414;
+        border: 1px solid #242424;
+        color: #fff;
+        border-radius: 10px;
+        padding: 9px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: border-color 0.15s;
+      }
+      .cart-btn:hover {
+        border-color: #ffd54f55;
+      }
+      .cart-badge {
+        background: var(--yellow);
+        color: #000;
+        font-size: 11px;
+        font-weight: 700;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: badge-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      /* ── Hero ── */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 90px 48px 80px;
+        background: linear-gradient(180deg, #0f0f0f 0%, #080808 100%);
+        border-bottom: 1px solid var(--border2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        text-align: center;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -30%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 400px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, #ffd54f12 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .hero-badge {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--yellow);
+        padding: 6px 16px;
+        border-radius: 100px;
+        border: 1px solid #ffd54f33;
+        background: #ffd54f0a;
+      }
+      .hero h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(48px, 7vw, 96px);
+        font-weight: 800;
+        color: #fff;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        max-width: 900px;
+      }
+      .hero h1 .spin-word {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.12em;
+        letter-spacing: -0.01em;
+        background: linear-gradient(90deg, #ffd54f, #ff8a65);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+      }
+      .hero p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--dim);
+        max-width: 460px;
+      }
+      .pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 4px;
+      }
+      .pill {
+        background: transparent;
+        border: 1px solid #222;
+        color: var(--dim);
+        padding: 9px 20px;
+        border-radius: 100px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        transition: all 0.18s;
+      }
+      .pill:hover {
+        border-color: #555;
+        color: #ccc;
+      }
+      .pill.active {
+        background: var(--yellow);
+        border-color: var(--yellow);
+        color: #000;
+      }
+
+      /* ── Grid ── */
+      .grid-wrap {
+        flex: 1;
+        padding: 40px 36px 100px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      /* ── Card ── */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        animation: card-rise 0.5s ease forwards;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      }
+      /* art zone filled by inline style per card */
+      .card-art {
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        padding: 24px;
+      }
+      .card-art-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
+        pointer-events: none;
+      }
+      .card-art-glow {
+        position: absolute;
+        right: -10%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 55%;
+        height: 55%;
+        border-radius: 50%;
+        opacity: 0.06;
+        filter: blur(20px);
+        pointer-events: none;
+      }
+      .disc {
+        border-radius: 50%;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.06),
+          0 12px 40px rgba(0, 0, 0, 0.6);
+        transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        flex-shrink: 0;
+      }
+      .card:hover .disc {
+        transform: rotate(200deg) scale(1.05);
+      }
+      .disc-center {
+        position: absolute;
+        width: 32%;
+        height: 32%;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .disc-hole {
+        width: 28%;
+        height: 28%;
+        border-radius: 50%;
+        background: #000;
+      }
+      .cat-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 6px;
+        padding: 3px 9px;
+        font-size: 10px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 0.08em;
+      }
+      .genre-chip {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        border-radius: 6px;
+        padding: 3px 9px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+      }
+      .card-body {
+        padding: 20px 20px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .card-artist {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 15px;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.4);
+        margin: 0 0 10px;
+      }
+      .card-foot {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .card-price {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+        transition: color 0.2s;
+      }
+      .card:hover .card-price {
+        color: var(--yellow);
+      }
+      .add-btn {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .add-btn:hover,
+      .add-btn.added {
+        background: var(--yellow);
+        color: #000;
+        border-color: var(--yellow);
+      }
+
+      /* ── Overlay ── */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 50;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* ── Drawer ── */
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: min(460px, 95vw);
+        background: #0a0a0a;
+        border-left: 1px solid var(--border);
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      .drawer.open {
+        transform: translateX(0);
+      }
+      .drawer-head {
+        padding: 24px 28px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .drawer-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .drawer-title h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .drawer-count {
+        background: var(--yellow);
+        color: #000;
+        font-size: 11px;
+        font-weight: 700;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .drawer-close {
+        background: #1a1a1a;
+        border: 1px solid #2a2a2a;
+        border-radius: 8px;
+        color: #888;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition:
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .drawer-close:hover {
+        border-color: #555;
+        color: #fff;
+      }
+      .drawer-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px 0;
+      }
+      .drawer-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 80px 32px;
+        text-align: center;
+        color: #444;
+        gap: 14px;
+      }
+      .drawer-empty-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid #1e1e1e;
+        background: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+      .drawer-empty p:first-of-type {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dim2);
+        margin: 0;
+      }
+      .drawer-empty p:last-child {
+        font-size: 14px;
+        margin: 0;
+      }
+      .item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 18px 28px;
+        border-bottom: 1px solid var(--border2);
+      }
+      .item-disc {
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-shadow:
+          0 4px 12px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(255, 255, 255, 0.05);
+      }
+      .item-disc .center {
+        position: absolute;
+        width: 32%;
+        height: 32%;
+        border-radius: 50%;
+        background: rgba(10, 10, 10, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .item-disc .hole {
+        width: 28%;
+        height: 28%;
+        border-radius: 50%;
+        background: #000;
+      }
+      .item-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .item-title {
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .item-artist {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 13px;
+        color: #555;
+        margin-top: 2px;
+      }
+      .item-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+      .qty-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .qty-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1px solid #2a2a2a;
+        background: #141414;
+        color: #888;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: border-color 0.15s;
+      }
+      .qty-btn:hover {
+        border-color: #555;
+        color: #fff;
+      }
+      .qty-val {
+        font-size: 13px;
+        color: #fff;
+        min-width: 18px;
+        text-align: center;
+      }
+      .item-price {
+        font-family: "Syne", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .item-remove {
+        background: none;
+        border: none;
+        color: var(--danger);
+        font-size: 11px;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        margin-top: 6px;
+        padding: 0;
+      }
+      .drawer-foot {
+        padding: 22px 28px;
+        border-top: 1px solid var(--border);
+      }
+      .sub-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 18px;
+      }
+      .sub-label {
+        font-size: 14px;
+        color: #888;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .sub-amt {
+        font-family: "Syne", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .checkout-btn {
+        width: 100%;
+        background: var(--yellow);
+        color: #000;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-family: "Syne", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background 0.2s;
+      }
+      .checkout-btn:hover {
+        background: #ffe082;
+      }
+      .checkout-btn:disabled {
+        background: #1a1a1a;
+        color: #444;
+        cursor: not-allowed;
+      }
+
+      /* ── Toast ── */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%) translateY(12px);
+        background: #111;
+        border: 1px solid #ffd54f44;
+        color: #fff;
+        padding: 13px 22px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 90;
+        white-space: nowrap;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .toast.show {
+        animation: toast-up 0.28s ease forwards;
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast.hide {
+        animation: toast-down 0.28s ease forwards;
+      }
+      .toast.hidden {
+        display: none;
+      }
+
+      /* ── Footer ── */
+      footer {
+        border-top: 1px solid var(--border2);
+        padding: 28px 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--dim2);
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+        }
+        .header {
+          padding: 0 20px;
+        }
+        .hero {
+          padding: 64px 24px 56px;
+        }
+        .grid-wrap {
+          padding: 28px 16px 80px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/@babel/standalone/babel.min.js"
+      crossorigin
+    ></script>
+
+    <script type="text/babel">
+      const { useState, useMemo, useEffect, useCallback, useRef } = React;
+
+      const GENRE_COLORS = {
+        Electronic: { bg: "#0A1628", text: "#4FC3F7" },
+        Jazz: { bg: "#1A0A28", text: "#CE93D8" },
+        "Hip-Hop": { bg: "#1A1200", text: "#FFD54F" },
+        Rock: { bg: "#1A0800", text: "#FF8A65" },
+        Soul: { bg: "#0A1A10", text: "#81C784" },
+      };
+
+      const RECORDS = [
+        {
+          id: 1,
+          cat: "SP-001",
+          title: "Midnight Static",
+          artist: "Nova Row",
+          genre: "Electronic",
+          price: 24.0,
+          hue: "#4FC3F7",
+        },
+        {
+          id: 2,
+          cat: "SP-002",
+          title: "Blue Hour Sessions",
+          artist: "The Hollow Keys",
+          genre: "Jazz",
+          price: 28.5,
+          hue: "#CE93D8",
+        },
+        {
+          id: 3,
+          cat: "SP-003",
+          title: "Concrete Bloom",
+          artist: "MC Ferro",
+          genre: "Hip-Hop",
+          price: 22.0,
+          hue: "#FFD54F",
+        },
+        {
+          id: 4,
+          cat: "SP-004",
+          title: "Analog Ghosts",
+          artist: "Reel to Real",
+          genre: "Rock",
+          price: 26.0,
+          hue: "#FF8A65",
+        },
+        {
+          id: 5,
+          cat: "SP-005",
+          title: "Velvet Static",
+          artist: "Junie Marsh",
+          genre: "Soul",
+          price: 25.0,
+          hue: "#81C784",
+        },
+        {
+          id: 6,
+          cat: "SP-006",
+          title: "Drift Modular",
+          artist: "Pale Circuit",
+          genre: "Electronic",
+          price: 27.0,
+          hue: "#4FC3F7",
+        },
+        {
+          id: 7,
+          cat: "SP-007",
+          title: "Smoke & Brass",
+          artist: "Delta Nine",
+          genre: "Jazz",
+          price: 29.0,
+          hue: "#CE93D8",
+        },
+        {
+          id: 8,
+          cat: "SP-008",
+          title: "Corner Store Chronicles",
+          artist: "Yusuf Lane",
+          genre: "Hip-Hop",
+          price: 23.5,
+          hue: "#FFD54F",
+        },
+        {
+          id: 9,
+          cat: "SP-009",
+          title: "Rustbelt Radio",
+          artist: "The Foundry",
+          genre: "Rock",
+          price: 24.5,
+          hue: "#FF8A65",
+        },
+        {
+          id: 10,
+          cat: "SP-010",
+          title: "Slow Gold",
+          artist: "Junie Marsh",
+          genre: "Soul",
+          price: 26.5,
+          hue: "#81C784",
+        },
+        {
+          id: 11,
+          cat: "SP-011",
+          title: "Static Bloom EP",
+          artist: "Nova Row",
+          genre: "Electronic",
+          price: 19.0,
+          hue: "#4FC3F7",
+        },
+        {
+          id: 12,
+          cat: "SP-012",
+          title: "Late Set at Marlow's",
+          artist: "The Hollow Keys",
+          genre: "Jazz",
+          price: 30.0,
+          hue: "#CE93D8",
+        },
+      ];
+      const GENRES = ["All", "Jazz", "Electronic", "Hip-Hop", "Rock", "Soul"];
+
+      /* ── Vinyl disc ── */
+      function Disc({ hue, size = 120 }) {
+        const s = size;
+        return (
+          <div
+            className="disc"
+            style={{
+              width: s,
+              height: s,
+              background: `radial-gradient(circle at 50%,
+        #0a0a0a 0 ${s * 0.08}px,
+        ${hue} ${s * 0.09}px ${s * 0.12}px,
+        #111 ${s * 0.13}px ${s * 0.28}px,
+        #1a1a1a ${s * 0.28}px ${s * 0.36}px,
+        #111 ${s * 0.36}px ${s * 0.44}px,
+        #1a1a1a ${s * 0.44}px ${s * 0.52}px,
+        #111 ${s * 0.52}px ${s * 0.6}px,
+        #1a1a1a ${s * 0.6}px ${s * 0.7}px,
+        #111 ${s * 0.7}px)`,
+            }}
+          >
+            <div
+              className="disc-center"
+              style={{
+                background: `radial-gradient(circle,${hue}33 0%,${hue}11 100%)`,
+                border: `1px solid ${hue}44`,
+              }}
+            >
+              <div className="disc-hole" />
+            </div>
+          </div>
+        );
+      }
+
+      /* ── Mini disc for cart ── */
+      function MiniDisc({ hue, size = 48 }) {
+        const s = size;
+        return (
+          <div
+            className="item-disc"
+            style={{
+              width: s,
+              height: s,
+              background: `radial-gradient(circle at 50%,
+        #000 0 ${s * 0.1}px,${hue} ${s * 0.11}px ${s * 0.15}px,
+        #111 ${s * 0.16}px ${s * 0.35}px,#1a1a1a ${s * 0.35}px ${s * 0.48}px,
+        #111 ${s * 0.48}px ${s * 0.6}px,#0a0a0a ${s * 0.6}px)`,
+            }}
+          >
+            <div className="center">
+              <div className="hole" />
+            </div>
+          </div>
+        );
+      }
+
+      /* ── Record Card ── */
+      function RecordCard({ record, onAdd, inCart, delay }) {
+        const gc = GENRE_COLORS[record.genre];
+        return (
+          <div className="card" style={{ animationDelay: `${delay}ms` }}>
+            <div className="card-art" style={{ background: gc.bg }}>
+              <div className="card-art-grid" />
+              <div
+                className="card-art-glow"
+                style={{ background: record.hue }}
+              />
+              <Disc hue={record.hue} size={120} />
+              <div className="cat-badge">{record.cat}</div>
+              <div
+                className="genre-chip"
+                style={{
+                  background: gc.bg,
+                  border: `1px solid ${gc.text}33`,
+                  color: gc.text,
+                }}
+              >
+                {record.genre}
+              </div>
+            </div>
+            <div className="card-body">
+              <h3 className="card-title">{record.title}</h3>
+              <p className="card-artist">{record.artist}</p>
+              <div className="card-foot">
+                <span className="card-price">${record.price.toFixed(2)}</span>
+                <button
+                  className={`add-btn${inCart ? " added" : ""}`}
+                  onClick={() => onAdd(record)}
+                >
+                  {inCart ? "In Crate" : "Add +"}
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      /* ── Cart Drawer ── */
+      function CartDrawer({ open, onClose, cart, onQtyChange, onRemove }) {
+        const items = useMemo(
+          () =>
+            Object.entries(cart)
+              .filter(([, q]) => q > 0)
+              .map(([id, qty]) => ({
+                record: RECORDS.find((r) => r.id === +id),
+                qty,
+              }))
+              .filter((x) => x.record),
+          [cart],
+        );
+        const total = items.reduce(
+          (s, { record, qty }) => s + record.price * qty,
+          0,
+        );
+        const count = items.reduce((s, { qty }) => s + qty, 0);
+
+        return (
+          <>
+            <div
+              className={`overlay${open ? " open" : ""}`}
+              onClick={onClose}
+            />
+            <div className={`drawer${open ? " open" : ""}`}>
+              <div className="drawer-head">
+                <div className="drawer-title">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#FFD54F"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <h3>Your Crate</h3>
+                  {count > 0 && <span className="drawer-count">{count}</span>}
+                </div>
+                <button className="drawer-close" onClick={onClose}>
+                  &#x2715;
+                </button>
+              </div>
+
+              <div className="drawer-items">
+                {items.length === 0 ? (
+                  <div className="drawer-empty">
+                    <div className="drawer-empty-icon">&#9899;</div>
+                    <p>Nothing in the crate</p>
+                    <p>Start flipping through the collection.</p>
+                  </div>
+                ) : (
+                  items.map(({ record, qty }) => (
+                    <div key={record.id} className="item">
+                      <MiniDisc hue={record.hue} size={48} />
+                      <div className="item-info">
+                        <div className="item-title">{record.title}</div>
+                        <div className="item-artist">{record.artist}</div>
+                        <div className="item-controls">
+                          <div className="qty-row">
+                            <button
+                              className="qty-btn"
+                              onClick={() => onQtyChange(record.id, -1)}
+                            >
+                              &#8722;
+                            </button>
+                            <span className="qty-val">{qty}</span>
+                            <button
+                              className="qty-btn"
+                              onClick={() => onQtyChange(record.id, 1)}
+                            >
+                              &#43;
+                            </button>
+                          </div>
+                          <span
+                            className="item-price"
+                            style={{ color: record.hue }}
+                          >
+                            ${(record.price * qty).toFixed(2)}
+                          </span>
+                        </div>
+                        <button
+                          className="item-remove"
+                          onClick={() => onRemove(record.id)}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="drawer-foot">
+                <div className="sub-row">
+                  <span className="sub-label">Subtotal</span>
+                  <span className="sub-amt">${total.toFixed(2)}</span>
+                </div>
+                <button className="checkout-btn" disabled={items.length === 0}>
+                  Checkout
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </>
+        );
+      }
+
+      /* ── App ── */
+      function App() {
+        const [genre, setGenre] = useState("All");
+        const [cart, setCart] = useState({});
+        const [drawerOpen, setDrawerOpen] = useState(false);
+        const [toastMsg, setToastMsg] = useState("");
+        const [toastState, setToastState] = useState("hidden");
+        const timerRef = useRef(null);
+
+        const filtered = useMemo(
+          () =>
+            genre === "All"
+              ? RECORDS
+              : RECORDS.filter((r) => r.genre === genre),
+          [genre],
+        );
+        const cartCount = useMemo(
+          () => Object.values(cart).reduce((s, q) => s + q, 0),
+          [cart],
+        );
+
+        function showToast(msg) {
+          clearTimeout(timerRef.current);
+          setToastMsg(msg);
+          setToastState("show");
+          timerRef.current = setTimeout(() => {
+            setToastState("hide");
+            setTimeout(() => setToastState("hidden"), 320);
+          }, 2400);
+        }
+
+        function handleAdd(r) {
+          setCart((p) => ({ ...p, [r.id]: (p[r.id] || 0) + 1 }));
+          showToast(`"${r.title}" added to your crate`);
+        }
+        function handleQty(id, d) {
+          setCart((p) => {
+            const n = (p[id] || 0) + d;
+            if (n <= 0) {
+              const u = { ...p };
+              delete u[id];
+              return u;
+            }
+            return { ...p, [id]: n };
+          });
+        }
+        function handleRemove(id) {
+          setCart((p) => {
+            const u = { ...p };
+            delete u[id];
+            return u;
+          });
+        }
+
+        return (
+          <div
+            style={{
+              minHeight: "100vh",
+              display: "flex",
+              flexDirection: "column",
+              background: "#080808",
+            }}
+          >
+            {/* Header */}
+            <header className="header">
+              <div className="logo">
+                <div className="logo-disc" />
+                <span className="logo-text">SPINDLE</span>
+              </div>
+              <div className="nav">
+                <nav className="nav-links">
+                  <a href="#">New Arrivals</a>
+                  <a href="#">Genres</a>
+                  <a href="#">About</a>
+                </nav>
+                <button
+                  className="cart-btn"
+                  onClick={() => setDrawerOpen(true)}
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="9" cy="21" r="1" />
+                    <circle cx="20" cy="21" r="1" />
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                  </svg>
+                  Crate
+                  {cartCount > 0 && (
+                    <span key={cartCount} className="cart-badge">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              </div>
+            </header>
+
+            {/* Hero */}
+            <section className="hero">
+              <div className="hero-badge">
+                Independent Record Shop — Est. 2019
+              </div>
+              <h1>
+                Music worth
+                <span className="spin-word">spinning</span>
+              </h1>
+              <p>
+                Carefully pressed. Independently sourced. Every record in our
+                crate earned its place — no fillers, no compromises.
+              </p>
+              <div className="pills">
+                {GENRES.map((g) => (
+                  <button
+                    key={g}
+                    className={`pill${genre === g ? " active" : ""}`}
+                    onClick={() => setGenre(g)}
+                  >
+                    {g}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* Grid */}
+            <main className="grid-wrap">
+              <div className="grid">
+                {filtered.map((r, i) => (
+                  <RecordCard
+                    key={r.id}
+                    record={r}
+                    delay={i * 55}
+                    onAdd={handleAdd}
+                    inCart={(cart[r.id] || 0) > 0}
+                  />
+                ))}
+              </div>
+            </main>
+
+            {/* Footer */}
+            <footer>
+              <span>SPINDLE Records</span>
+              <span>Est. 2019</span>
+              <span>vinyl@spindle.shop</span>
+            </footer>
+
+            {/* Cart */}
+            <CartDrawer
+              open={drawerOpen}
+              onClose={() => setDrawerOpen(false)}
+              cart={cart}
+              onQtyChange={handleQty}
+              onRemove={handleRemove}
+            />
+
+            {/* Toast */}
+            {toastState !== "hidden" && (
+              <div className={`toast ${toastState}`}>
+                <span style={{ color: "#FFD54F", fontWeight: 700 }}>
+                  &#10003;
+                </span>
+                {toastMsg}
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
